@@ -39,6 +39,7 @@ To understand the system thoroughly, please review the following technical docum
 4. 🗄️ **[Database Schemas](./docs/DATABASE_SCHEMA.md)** - Independent database designs for each microservice.
 5. ⚠️ **[Error Codes & Handling](./docs/ERROR_CODES.md)** - Standardized API error responses.
 6. 🤝 **[Contributing Guidelines](./docs/CONTRIBUTING.md)** - Coding standards and PR processes.
+7. 🔄 **[Order to Payment Flow](./docs/ORDER_TO_PAYMENT_FLOW.md)** - End-to-end user flow and async processing path from checkout to payment result.
 
 ---
 

@@ -18,3 +18,4 @@ logs
 # Ignore IDE specific files
 .vscode/
 .idea/
+/src/generated/prisma

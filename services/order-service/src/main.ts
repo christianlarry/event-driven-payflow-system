@@ -4,7 +4,7 @@ import fastifyCors from '@fastify/cors';
 import fastifyHelmet from '@fastify/helmet';
 import fastifyCompress from '@fastify/compress';
 import fastifyCookie from '@fastify/cookie'
-import { internalErrorHandler } from './core/error-handlers/internal-error.handler';
+import { internalErrorHandler } from './core/http/error-handlers/internal-error.handler';
 import healthRoute from './modules/health/health.route';
 
 function bootstrap() {

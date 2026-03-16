@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: payflow_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: payflow_db
+      POSTGRES_USER: payflow_user
+      POSTGRES_PASSWORD: payflow_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - payflow_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        ["CMD-SHELL", "pg_isready -U payflow_user -d payflow_db -h localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  payflow_postgres_data:

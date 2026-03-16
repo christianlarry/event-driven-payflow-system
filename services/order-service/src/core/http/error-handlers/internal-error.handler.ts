@@ -1,4 +1,4 @@
-import { sendErrorReply } from "@/utils/error-response-builder";
+import { sendErrorReply } from "@/core/http/error-response-builder";
 import { FastifyReply, FastifyRequest } from "fastify";
 
 export const internalErrorHandler = (error: Error, request: FastifyRequest, reply: FastifyReply) => {
