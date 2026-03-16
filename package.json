@@ -1,0 +1,19 @@
+{
+  "name": "event-driven-payflow-system",
+  "version": "1.0.0",
+  "description": "Event Driven Payflow System is a microservices-based application that simulates a payment processing system. It consists of multiple services that communicate with each other using Message Broker Kafka, allowing for a decoupled and scalable architecture.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "workspaces":[
+    "packages/*",
+    "services/*"
+  ]
+}
