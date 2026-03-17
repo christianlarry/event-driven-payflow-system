@@ -4,15 +4,23 @@ import fastifyCors from '@fastify/cors';
 import fastifyHelmet from '@fastify/helmet';
 import fastifyCompress from '@fastify/compress';
 import fastifyCookie from '@fastify/cookie'
-import { internalErrorHandler } from './core/http/error-handlers/internal-error.handler';
+import { globalErrorHandler } from './core/http/global-error.handler';
 import healthRoute from './modules/health/health.route';
+import { prismaService } from './core/infrastructure/persistence/prisma/prisma.service';
+import { gracefulShutdownPlugin } from './core/plugins/graceful-shutdown.plugin';
+import { orderRoute } from './modules/order/order.route';
 
-function bootstrap() {
+async function bootstrap() {
   const app = fastify({
     logger: true
   });
 
+  // Initialize Prisma and connect to the database
+  await prismaService.init();
+
   // ----- Register Plugins -----
+  // Register the graceful shutdown plugin to ensure proper cleanup on shutdown
+  app.register(gracefulShutdownPlugin, { cb: gracefulShutdownCallback })
   // CORS configuration - adjust the origin as needed for production
   app.register(fastifyCors, {
     origin: envConfig.CORS_ORIGIN, // Adjust as needed for production
@@ -32,11 +40,11 @@ function bootstrap() {
 
   // ----- Register Module Routes -----
   // Health check module
-  app.register(healthRoute);
-
+  app.register(healthRoute, { prefix: '/api/v1' });
+  app.register(orderRoute, { prefix: '/api/v1' });
 
   // ----- Error Handler -----
-  app.setErrorHandler(internalErrorHandler);
+  app.setErrorHandler(globalErrorHandler);
 
   // Start the server
   const PORT = envConfig.APP_PORT;
@@ -52,5 +60,8 @@ function bootstrap() {
   });
 }
 
-
 bootstrap();
+
+const gracefulShutdownCallback = async () => {
+  await prismaService.disconnect();
+}
